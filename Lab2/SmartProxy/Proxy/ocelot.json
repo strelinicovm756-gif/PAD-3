@@ -1,0 +1,61 @@
+﻿{
+  "Routes": [
+    {
+      "UpstreamHttpMethod": [ "Get" ],
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "FileCacheOptions": {
+        "TtlSeconds": 5,
+        "Region": "movieCacheRegion",
+        "Header": "OC-Caching-Control",
+        "EnableContentHashing": false
+      },
+      "UpstreamPathTemplate": "/api/{everything}",
+      "DownstreamPathTemplate": "/api/{everything}",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "${MOVIEAPI_DW1_HOST}",
+          "Port": 443
+        },
+        {
+          "Host": "${MOVIEAPI_DW2_HOST}",
+          "Port": 443
+        }
+      ]
+    },
+    {
+      "UpstreamHttpMethod": [ "Put", "Post", "Delete" ],
+      "LoadBalancerOptions": {
+        "Type": "RoundRobin"
+      },
+      "UpstreamPathTemplate": "/api/{everything}",
+      "DownstreamPathTemplate": "/api/{everything}",
+      "DownstreamScheme": "https",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "${MOVIEAPI_DW1_HOST}",
+          "Port": 443
+        },
+        {
+          "Host": "${MOVIEAPI_DW2_HOST}",
+          "Port": 443
+        }
+      ],
+      "HttpHandlerOptions": {
+        "AllowAutoRedirect": false,
+        "UseCookieContainer": false,
+        "UseProxy": false,
+        "DangerousAcceptAnyServerCertificateValidator": true
+      },
+      "DownstreamHeaderTransform": {
+        "Content-Type": "Content-Type"
+      },
+      "UpstreamHeaderTransform": {
+        "Content-Type": "Content-Type"
+      }
+    }
+  ],
+  "GlobalConfiguration": {}
+}
